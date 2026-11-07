@@ -3,3 +3,9 @@ trabajo/
 salida/
 __pycache__/
 *.pyc
+# lo que crea el kit de revisión al usarlo
+revision/paquetes/
+revision/resultados/
+revision/reclamados/
+revision/*.json
+revision/*.txt

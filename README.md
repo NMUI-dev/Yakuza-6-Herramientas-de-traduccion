@@ -26,10 +26,10 @@ En resumen:
 
 | | |
 |---|--:|
-| Textos distintos | 29.349 |
-| Textos traducidos (el resto son nombres, marcas y códigos) | 28.021 |
-| Veces que aparecen en el juego | 60.928 |
-| Letras en inglés | 1.476.219 |
+| Textos distintos | 29.510 |
+| Textos traducidos (el resto son nombres, marcas y códigos) | 28.072 |
+| Veces que aparecen en el juego | 61.542 |
+| Letras en inglés | 1.477.607 |
 | Imágenes con texto traducidas | 323 |
 | Archivos del juego que cambian | 223 |
 
@@ -42,6 +42,9 @@ En resumen:
 | `EXTRAER textos.bat`, `APLICAR textos.bat` | Sacan los textos a una hoja y los vuelven a meter |
 | `herramienta_traduccion.py` | El programa que usan esos `.bat` |
 | `datos/` | Dónde está cada texto: tablas, diálogos y subtítulos de escenas |
+| `datos/hablantes_y6.json` | Número de hablante de cada diálogo → personaje y género |
+| `datos/GUIA_TRADUCCION.md`, `datos/PERSONAJES_Y_GENERO.md` | Reglas de la traducción y ficha de cada personaje (trato, género, cómo habla) |
+| `revision/` | Revisión por escenas: la conversación entera, con quién habla, para corregir con contexto |
 | `programas/ParTool/` | Abre y rearma los `.par` |
 | `programas/reARMP/` | Lee y escribe las tablas ARMP |
 
@@ -55,6 +58,24 @@ Este repositorio no lleva archivos del juego, así que necesitas tu propia copia
 - Cada frase inglesa distinta se traduce **una sola vez** para todo el juego (columna `veces`). Si sale en escenas con
   personas distintas, usa una forma que valga para todas («¿De verdad?» en vez de «¿Estás seguro?»).
 - En el chat en vivo, lo que se teclea va en MAYÚSCULAS sin tildes y no debe quedar cortado a media frase.
+
+## Revisar por escenas (`revision/`)
+
+Así se revisó la v1.0.5: cada frase se lee dentro de su conversación (quién habla, a quién, qué se dijo antes y después).
+Primero `EXTRAER textos.bat`; luego, dentro de `revision/`:
+
+1. `python armar_escenas.py` junta cada escena en orden, con el hablante, y la reparte en `paquetes/`.
+   `python armar_textos.py` añade correos, misiones, chat en vivo y demás textos que hablan de personas.
+2. `python -u revisar_escenas.py NOMBRE` pasa los paquetes a modelos gratuitos (Gemini, OpenRouter) y apunta los avisos en
+   `resultados/`. Claves en el entorno: `GEMINI_API_KEY`, `OPENROUTER_API_KEY`. Se pueden lanzar varios a la vez.
+3. `python ver.py 6 @resultados/paquete_000.json` muestra cada aviso con su escena. Decide tú, no el modelo:
+   `python decidir.py si ID "trozo actual" "trozo nuevo" TIPO "motivo"` o `python decidir.py no ID "por qué"`.
+   `python pendientes.py` dice qué avisos faltan por decidir.
+4. `python correcciones.py` comprueba cada cambio (etiquetas, saltos de línea, bytes que caben) y escribe `correcciones.json`;
+   `python poner_correcciones.py ../trabajo/textos.csv` lo mete en la hoja. Después, `APLICAR textos.bat`.
+
+Comprobaciones sueltas: `barrido_fijo.py` (palabras repetidas, modismos de España), `terminos_dobles.py` (un nombre con
+dos traducciones), `tu_usted.py` (un personaje que mezcla tú y usted en la misma escena).
 
 ## Programas incluidos
 
@@ -77,3 +98,4 @@ Si el antivirus avisa, comprueba la SHA-256 con `certutil -hashfile <archivo> SH
 
 Tools and a step-by-step guide (in Spanish) to edit the Spanish fan translation of *Yakuza 6: The Song of Life*, or to
 translate it or another game in the series. ParTool and reARMP are included. You need your own copy of the game.
+`revision/` holds the scene-by-scene review scripts used for v1.0.5 (whole conversations with speaker and gender).
