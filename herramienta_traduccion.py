@@ -62,6 +62,9 @@ def es_texto(s):
     if not s or not s.strip(): return False
     if re.search(r'[぀-ヿ一-鿿]', s): return False
     if ' ' in s.strip() or '\n' in s: return True
+    # (v1.0.5) Una palabra con mayúscula y signo final es una frase («B-Bullshit.», «Th-Thanks...», «...Haruto.»).
+    # Antes la regla de abajo la tomaba por código (tiene «.» o «-») y nunca se extraía: 136 frases seguían en inglés.
+    if re.fullmatch(r"[.…]*[A-Z][A-Za-z'\-]*[.!?…]+", s.strip()): return True
     if re.fullmatch(r'[A-Za-z0-9_./\-:#]+', s) and ('_' in s or '/' in s or '.' in s or s.islower()): return False
     return bool(re.search(r'[A-Za-z]{2,}', s))
 
