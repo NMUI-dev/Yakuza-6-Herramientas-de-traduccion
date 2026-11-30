@@ -99,3 +99,5 @@ Si el antivirus avisa, comprueba la SHA-256 con `certutil -hashfile <archivo> SH
 Tools and a step-by-step guide (in Spanish) to edit the Spanish fan translation of *Yakuza 6: The Song of Life*, or to
 translate it or another game in the series. ParTool and reARMP are included. You need your own copy of the game.
 `revision/` holds the scene-by-scene review scripts used for v1.0.5 (whole conversations with speaker and gender).
+`revision/genero_v106/` holds the v1.0.6 gender review (speaker of each line, voice files, neutral lines for
+characters the game never sexes, stray line breaks) and the build that checks every changed cell.
