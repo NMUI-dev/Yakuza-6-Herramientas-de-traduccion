@@ -8,8 +8,8 @@ import json, shutil, sys
 from pathlib import Path
 
 aqui = Path(__file__).resolve().parent
-E = Path(r'C:\Mods\yakuza6\entrega_en_curso')
-G = Path(r'C:\Mods\yakuza6\trabajo\genero_2711')
+E = Path(r'E:\Mods\yakuza6\entrega_en_curso')
+G = Path(r'E:\Mods\yakuza6\trabajo\genero_2711')
 
 
 def leer(f): return {k: v for k, v in json.load(open(G / f, encoding='utf-8')).items() if not k.startswith('_')}

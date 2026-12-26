@@ -14,7 +14,7 @@ import csv, glob, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 aqui = Path(__file__).resolve().parent
-Y6 = Path('C:/Mods/yakuza6')
+Y6 = Path('E:/Mods/yakuza6')
 PUBLICADA = Y6 / 'entrega_v1.0.5'
 NUEVA = Y6 / 'entrega_en_curso'
 HERR = NUEVA / 'Herramientas para traduccion'

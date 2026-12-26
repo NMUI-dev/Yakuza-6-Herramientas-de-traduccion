@@ -9,7 +9,7 @@ mismo orden, se quitan los que en inglés eran sueltos (se pega el texto: «pimi
 """
 import json, os, re
 
-R = r'C:\Mods\yakuza6\trabajo'
+R = r'E:\Mods\yakuza6\trabajo'
 EN, ES = os.path.join(R, 'armp_json'), os.path.join(R, 'genero_2711', 'es_json')
 TABLAS = ['sound_auth_subtitles_speech_list_main12.bin.json', 'sound_auth_subtitles_speech_list_main01.bin.json',
           'item.bin.json', 'pause_mail.bin.json', 'pause_profile.bin.json', 'sound_auth.bin.json']

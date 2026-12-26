@@ -4,7 +4,7 @@ Todo lo necesario para corregir la traducción al español de Yakuza 6: The Song
 traducir otro juego de la saga. **Incluye los `.exe`**, así que no hay que descargar nada más que Python.
 
 **Para jugar no hace falta nada de esto:** descarga la
-[traducción](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espa-ol-Spanish/releases/latest).
+[traducción](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espanol-Spanish/releases/latest).
 
 ## Empieza aquí
 
@@ -13,7 +13,7 @@ traducir otro juego de la saga. **Incluye los `.exe`**, así que no hay que desc
 
 En resumen:
 
-1. Descarga y descomprime la [traducción](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espa-ol-Spanish/releases/latest).
+1. Descarga y descomprime la [traducción](https://github.com/NMUI-dev/Yakuza-6-The-Song-of-Life-Espanol-Spanish/releases/latest).
 2. Descomprime este repositorio **dentro** de esa carpeta, en una carpeta llamada `Herramientas para traduccion`
    (junto a `archivos` y a `INSTALAR o QUITAR.bat`).
 3. Instala [Python 3](https://www.python.org) y marca **Add python.exe to PATH**.

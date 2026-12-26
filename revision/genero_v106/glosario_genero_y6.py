@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """(claude1, 27-11-2026) GLOSARIO DE GÉNERO EDITABLE del Yakuza 6, igual que el del Yakuza 5 (pedido del usuario).
-  python glosario_genero_y6.py   -> C:\\Mods\\yakuza6\\GLOSARIO_GENERO_Y6.xlsx (lo crea o lo ACTUALIZA conservando lo del usuario)
+  python glosario_genero_y6.py   -> E:\\Mods\\yakuza6\\GLOSARIO_GENERO_Y6.xlsx (lo crea o lo ACTUALIZA conservando lo del usuario)
 Filas: una por PERSONAJE con nombre (hablantes_y6.json, juntando sus números P####) y una por cada NÚMERO sin nombre que dice o
 recibe alguna frase con género en las escenas (genero_y6.py -> trabajo/genero_2711/escenas_y6.json).
 Columnas: A clave (nombre o número), B números, C GÉNERO (H/M/?, editable), D ¿CONFIRMADO? (Sí/No, editable), E de dónde sale,
@@ -8,11 +8,11 @@ F foto (retratos profile_*.dds del juego), G escenas, H frases con género (dice
 K NOTAS, L pruebas del japonés, M PARA DECIDIR (versión HOMBRE / MUJER con lo de antes), N propuesta (oculta).
 """
 import collections, json, os, re, sys
-sys.path.insert(0, r'C:\Mods\yakuza5\herramientas')
+sys.path.insert(0, r'E:\Mods\yakuza5\herramientas')
 import genero_japones as J
 from glosario_genero import dos_versiones, SIGNIF
 
-R = r'C:\Mods\yakuza6'
+R = r'E:\Mods\yakuza6'
 XLSX = os.path.join(R, 'GLOSARIO_GENERO_Y6.xlsx')
 T = os.path.join(R, 'trabajo', 'genero_2711')
 HAB = os.path.join(R, 'trabajo', 'revision_steam_0511', 'hablantes_y6.json')

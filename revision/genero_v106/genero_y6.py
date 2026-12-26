@@ -10,11 +10,11 @@ Quien escucha: el número de al lado (antes o después) que no sea el mismo.
   python genero_y6.py   -> trabajo/genero_2711/escenas_y6.json + resumen
 """
 import collections, json, os, re, sys
-sys.path.insert(0, r'C:\Mods\yakuza5\herramientas')
+sys.path.insert(0, r'E:\Mods\yakuza5\herramientas')
 from genero_cinematicas import candidatas
 import genero_japones as J
 
-R = r'C:\Mods\yakuza6\trabajo'
+R = r'E:\Mods\yakuza6\trabajo'
 EN, ES, JA = os.path.join(R, 'armp_json'), os.path.join(R, 'genero_2711', 'es_json'), os.path.join(R, 'genero_2711', 'ja_json')
 HAB = os.path.join(R, 'revision_steam_0511', 'hablantes_y6.json')
 SAL = os.path.join(R, 'genero_2711', 'escenas_y6.json')
